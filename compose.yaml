@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: test-only
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: test-only
+      MYSQL_DATABASE: package
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysql", "--protocol=TCP", "--host=127.0.0.1", "--user=root", "--password=test-only", "--execute=SELECT 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+  tests:
+    image: golang:1.27.3-bookworm@sha256:d9b6a1beb9474adc2a1ce842573639b44b2a0dd49b6669f51d3821baf9ec37c9
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+    working_dir: /work/entitlements-stripe
+    volumes:
+      - ..:/work:ro
+    environment:
+      GOFLAGS: -mod=readonly
+    command:
+      - sh
+      - -ec
+      - |
+        go test -race -count=1 -timeout=5m -v ./...
+        TEST_DATABASE_URL=postgres://postgres:test-only@postgres/package?sslmode=disable go test -race -count=1 -timeout=5m -v ./...
+        TEST_DATABASE_URL=mysql://root:test-only@mysql/package go test -race -count=1 -timeout=5m -v ./...

@@ -1,0 +1,1 @@
+Stripe's sample objects from `openapi/fixtures3.json` in [stripe/openapi](https://github.com/stripe/openapi) at commit `b24b692a59cb`, the API version that `stripe-go` v87.2.0 pins. Tests change field values on them, never their shape.
