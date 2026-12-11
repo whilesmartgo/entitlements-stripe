@@ -1,0 +1,14 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    uses: whilesmart/workflows/.github/workflows/go-release.yml@main
+    with:
+      go_version: '1.27.x'
+      release_branch: main
+      test_command: make test
+      build_command: mkdir -p dist && git archive --format=tar.gz --prefix=entitlements-stripe/ -o dist/entitlements-stripe.tar.gz HEAD
