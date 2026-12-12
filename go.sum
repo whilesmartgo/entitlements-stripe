@@ -68,6 +68,8 @@ github.com/stripe/stripe-go/v87 v87.2.0 h1:ypVhBiQAmdkeg1t2pBLwyTlp1c8Ya20ok4Mjz
 github.com/stripe/stripe-go/v87 v87.2.0/go.mod h1:i+Gslwxf7LvSZvMcmv0ReTzAZ0nxqHU/4t4imAbGWes=
 github.com/whilesmartgo/apicontract v0.1.1 h1:0k8BRy6t0LBvfR15Xivy1e2vlwKyUFn/TxklfspMzWs=
 github.com/whilesmartgo/apicontract v0.1.1/go.mod h1:gwx0tknzau6POQtv7aHdNjNUAQSRoPGvq7+fMXFNfe4=
+github.com/whilesmartgo/entitlements v0.0.0-20261211160141-9662f6d6464a h1:LFulVN3AEFMpUfCjm1mNOMHcN2FsvNHug4XoTEfklcw=
+github.com/whilesmartgo/entitlements v0.0.0-20261211160141-9662f6d6464a/go.mod h1:1AZMmfYifOO/El74/fE4ruPSxYV2eyPg5+/D12nk/+Y=
 github.com/zeebo/xxh3 v1.1.0 h1:s7DLGDK45Dyfg7++yxI0khrfwq9661w9EN78eP/UZVs=
 github.com/zeebo/xxh3 v1.1.0/go.mod h1:IisAie1LELR4xhVinxWS5+zf1lA4p0MW4T+w+W07F5s=
 go.laravel.com v0.2.0 h1:DcLzu+8Buf0hYQM5mag28mCnYM5jxXlqkcAuuG5yyOE=

@@ -5,7 +5,7 @@ go 1.27
 require (
 	github.com/stripe/stripe-go/v87 v87.2.0
 	github.com/whilesmartgo/apicontract v0.1.1
-	github.com/whilesmartgo/entitlements v0.0.0
+	github.com/whilesmartgo/entitlements v0.0.0-20261211160141-9662f6d6464a
 	go.laravel.com v0.2.0
 )
 
@@ -58,5 +58,3 @@ require (
 	modernc.org/memory v1.12.1 // indirect
 	modernc.org/sqlite v1.62.0 // indirect
 )
-
-replace github.com/whilesmartgo/entitlements => ../entitlements
